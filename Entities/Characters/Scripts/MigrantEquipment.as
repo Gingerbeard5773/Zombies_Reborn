@@ -31,6 +31,7 @@ void Callback_EquipBot(CBlob@ this, CBlob@ caller)
 	CBitStream stream;
 	stream.write_u8(index);
 	stream.write_netid(carried.getNetworkID());
+	stream.write_bool(true);
 
 	this.SendCommand(this.getCommandID("server_equip"), stream);
 }

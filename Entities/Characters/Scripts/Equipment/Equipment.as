@@ -94,6 +94,7 @@ void Callback_Equip(CBitStream@ params)
 	CBitStream stream;
 	stream.write_u8(index);
 	stream.write_netid(item_netid);
+	stream.write_bool(true);
 	this.SendCommand(this.getCommandID("server_equip"), stream);
 }
 
@@ -120,7 +121,10 @@ void server_Equip(CBlob@ this, CBitStream@ params)
 	if (!params.saferead_u8(index)) { error("Failed to access equipment index : "+this.getNetworkID()); return; }
 
 	u16 item_netid;
-	if (!params.saferead_netid(item_netid)) { error("Failed to access item netid : "+this.getNetworkID()); return; }
+	if (!params.saferead_netid(item_netid)) { error("Failed to access equipment item netid : "+this.getNetworkID()); return; }
+
+	bool put_in_inventory;
+	if (!params.saferead_bool(put_in_inventory)) { error("Failed to read equipment put_in_inventory : "+this.getNetworkID()); return; }
 
 	//unequip
 	CBlob@ equippedblob = getBlobByNetworkID(ids[index]);
@@ -128,7 +132,7 @@ void server_Equip(CBlob@ this, CBitStream@ params)
 	{
 		unequipped = ids[index];
 		ids[index] = 0;
-		UnequipBlob(this, equippedblob);
+		UnequipBlob(this, equippedblob, put_in_inventory);
 	}
 
 	//equip
@@ -250,34 +254,8 @@ void onDie(CBlob@ this)
 		UnequipBlob(this, equippedblob, false);
 	}
 
-	u16[] clear_ids(equipment.length);
+	u16[] clear_ids(ids.length);
 	this.set("equipment_ids", clear_ids);
-
-	EquipToNewPlayerBlob(this, ids);
-}
-
-void EquipToNewPlayerBlob(CBlob@ this, u16[]@ ids)
-{
-	CPlayer@ owner = this.getDamageOwnerPlayer();
-	if (owner is null) return;
-
-	CBlob@ newPlayerBlob = owner.getBlob();
-	if (newPlayerBlob is null) return;
-
-	if (newPlayerBlob is this || newPlayerBlob.hasTag("dead")) return;
-
-	u16[]@ new_ids;
-	if (!newPlayerBlob.get("equipment_ids", @new_ids)) return;
-
-	for (u8 i = 0; i < ids.length; i++)
-	{
-		CBlob@ equippedblob = getBlobByNetworkID(ids[i]);
-		if (equippedblob is null) continue;
-
-		new_ids[i] = ids[i];
-
-		EquipBlob(newPlayerBlob, equippedblob);
-	}
 }
 
 ///NETWORK

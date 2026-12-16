@@ -1,5 +1,7 @@
 // Gingerbeard @ February 9th, 2026
 
+#include "StandardRespawnCommand.as"
+
 class ClassTask : BrainTask
 {
 	string class_name;
@@ -32,32 +34,10 @@ class ClassTask : BrainTask
 
 		if (blob.getDistanceTo(target) < target.getRadius())
 		{
-			ChangeClass();
+			server_ChangeClass(blob, class_name);
 			manager.SetNextTask(true);
 			return;
 		}
-	}
-
-	void ChangeClass()
-	{
-		CBlob@ newBlob = server_CreateBlobNoInit(class_name);
-		if (newBlob is null) return;
-
-		newBlob.server_setTeamNum(blob.getTeamNum());
-		newBlob.setPosition(blob.getPosition());
-
-		const float healthratio = blob.getHealth() / blob.getInitialHealth();
-		newBlob.server_SetHealth(newBlob.getInitialHealth() * healthratio);
-
-		blob.MoveInventoryTo(newBlob);
-
-		const u32 netid = blob.exists("previous blob netid") ? blob.get_u32("previous blob netid") : blob.getNetworkID();
-		newBlob.set_u32("previous blob netid", netid);
-
-		newBlob.Init();
-
-		blob.Tag("switch class");
-		blob.server_Die();
 	}
 }
 

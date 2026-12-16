@@ -4,6 +4,7 @@
 #include "Zombie_Translation.as"
 #include "Zombie_StatisticsCommon.as"
 #include "Zombie_AchievementsCommon.as"
+#include "EquipmentCommon.as"
 
 const f32 radius = 40.0f;
 
@@ -148,6 +149,8 @@ void RevivePlayer(CPlayer@ player, CBlob@ b, Vec2f[]@ revived_positions)
 			if (blob !is null) newBlob.server_PutInInventory(blob);
 		}
 	}
+
+	server_TransferEquipment(b, newBlob);
 
 	if (player !is null)
 	{

@@ -27,17 +27,46 @@ funcdef void server_EquipHandle(CBlob@, CBitStream@);
 
 void server_EquipBlob(CBlob@ this, CBlob@ equippedblob)
 {
+	server_EquipAction(this, equippedblob, true, true);
+}
+
+void server_UnequipBlob(CBlob@ this, CBlob@ equippedblob, const bool&in put_in_inventory = true)
+{
+	server_EquipAction(this, equippedblob, false, put_in_inventory);
+}
+
+void server_EquipAction(CBlob@ this, CBlob@ equippedblob, const bool&in equip, const bool&in put_in_inventory)
+{
 	const int index = equipment.find(equippedblob.get_string("equipment_slot"));
 	if (index == -1) return;
 
 	CBitStream stream;
 	stream.write_u8(index);
-	stream.write_netid(equippedblob.getNetworkID());
+	stream.write_netid(equip ? equippedblob.getNetworkID() : 0);
+	stream.write_bool(put_in_inventory);
 	stream.ResetBitIndex();
 	server_EquipHandle@ server_EquipBlob;
 	if (this.get("server_Equip handle", @server_EquipBlob)) 
 	{
 		server_EquipBlob(this, @stream);
+	}
+}
+
+void server_TransferEquipment(CBlob@ oldblob, CBlob@ newblob)
+{
+	u16[] ids;
+	if (!oldblob.get("equipment_ids", ids)) return;
+
+	u16[]@ new_ids;
+	if (!newblob.get("equipment_ids", @new_ids)) return;
+
+	for (u8 i = 0; i < ids.length; i++)
+	{
+		CBlob@ equippedblob = getBlobByNetworkID(ids[i]);
+		if (equippedblob is null) continue;
+
+		server_UnequipBlob(oldblob, equippedblob, false);
+		server_EquipBlob(newblob, equippedblob);
 	}
 }
 

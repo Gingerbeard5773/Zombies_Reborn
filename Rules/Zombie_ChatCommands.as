@@ -8,6 +8,7 @@
 #include "MapSaver.as"
 #include "Events.as"
 #include "PlayerPermissions.as"
+#include "StandardRespawnCommand.as"
 
 //Use ' !list ' in game to view the commands list.
 
@@ -162,15 +163,13 @@ bool DeveloperCommands(CRules@ this, string[]@ tokens, CPlayer@ player, CBlob@ b
 	{
 		if (blob is null) return false;
 
-		CBlob@ b = server_CreateBlob(tokens[1], blob.getTeamNum(), blob.getPosition());
+		CBlob@ b = server_ChangeClass(blob, tokens[1]);
 		if (b !is null)
 		{
-			b.server_SetPlayer(player);
 			if (b.getBrain() !is null)
 			{
 				b.getBrain().server_SetActive(false);
 			}
-			blob.server_Die();
 		}
 		return false;
 	}
