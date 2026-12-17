@@ -11,7 +11,7 @@
 #include "Zombie_GlobalMessagesCommon.as"
 #include "Zombie_BestiaryCommon.as"
 
-const int breakout_time = 30 * 5;
+const int breakout_time = 30 * 10;
 
 void onInit(CBlob@ this)
 {
