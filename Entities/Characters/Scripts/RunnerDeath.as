@@ -1,5 +1,6 @@
 #include "Hitters.as"
 #include "Zombie_AchievementsCommon.as"
+#include "ScrollReviveCommon.as"
 
 /*
  Zombie fortress modifications for this base script
@@ -25,14 +26,22 @@ f32 onHit(CBlob@ this, Vec2f worldPoint, Vec2f velocity, f32 damage, CBlob@ hitt
 	// make dead state
 	// make sure this script is at the end of onHit scripts for it gets the final health
 
-	if (this.getHealth() > 0.0f || this.hasTag("dead"))
+	if (this.hasTag("dead"))
 	{
 		this.set_u32("death time", getGameTime());
 		return damage;
 	}
 
-	if (UseRevivalScroll(this))
+	if (this.getHealth() > 0.0f)
 	{
+		return damage;
+	}
+
+	// Revive the player if they are holding a revival scroll
+	CBlob@ scroll = getReviveScroll(this);
+	if (scroll !is null)
+	{
+		server_UseRevivalScroll(scroll, this, this.getPlayer(), true);
 		return 0.0f;
 	}
 
@@ -195,51 +204,6 @@ void StuffFallsOut(CBlob@ this)
 		this.server_PutOutInventory(blob);
 		blob.setVelocity(this.getVelocity() + getRandomVelocity(90, 4.0f, 40));
 	}
-}
-
-bool UseRevivalScroll(CBlob@ this)
-{
-	CBlob@ scroll = getRevivalScroll(this);
-	if (scroll is null || this.getPlayer() is null) return false;
-
-	if (isServer())
-	{
-		//send over the inventory
-		u16[] inventory_netids;
-		CInventory@ inv = this.getInventory();
-		for (int i = 0; i < inv.getItemsCount(); i++)
-		{
-			inventory_netids.push_back(inv.getItem(i).getNetworkID());
-		}
-		this.set("revive_inventory_netids", inventory_netids);
-	}
-	
-	if (this.isMyPlayer())
-	{
-		CBitStream params;
-		params.write_bool(true);
-		scroll.SendCommand(scroll.getCommandID("server_revive"), params);
-	}
-
-	return true;
-}
-
-CBlob@ getRevivalScroll(CBlob@ this)
-{
-	CBlob@ carried = this.getCarriedBlob();
-	if (carried !is null && carried.hasCommandID("server_revive")) return carried;
-
-	CInventory@ inventory = this.getInventory();
-	if (inventory !is null)
-	{
-		for (u16 i = 0; i < inventory.getItemsCount(); ++i)
-		{
-			CBlob@ blob = inventory.getItem(i);
-			if (blob.hasCommandID("server_revive")) return blob;
-		}
-	}
-
-	return null;
 }
 
 void AttemptAchievement(CBlob@ this, CPlayer@ player)

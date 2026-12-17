@@ -267,6 +267,14 @@ f32 getProximityCost(Vec2f pos, Navigator@ vars)
 	return 0.0f;
 }
 
+f32 getClosenessCost(Vec2f pos, Navigator@ vars)
+{
+    const f32 distance = (pos - vars.origin).Length();
+    if (distance < vars.proximity) return distance;
+
+    return vars.proximity;
+}
+
 f32 getVisibleCost(Vec2f pos, Navigator@ vars)
 {
 	if (getMap().rayCastSolid(pos, vars.origin)) return 200.0f;
