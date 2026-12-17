@@ -45,6 +45,9 @@ void onCommand(CBlob@ this, u8 cmd, CBitStream @params)
 		if ((aim - pos).Length() < 100.0f) return;
 
 		CMap@ map = getMap();
+		Vec2f dim = map.getMapDimensions();
+		if (aim.x > dim.x - 8.0f || aim.x < 8.0f || aim.y > dim.y - 8.0f) return;
+
 		TileType t = map.getTile(aim).type;
 		if (map.isTileSolid(t)) return;
 

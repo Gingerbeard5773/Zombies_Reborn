@@ -32,11 +32,19 @@ class TeleportSpell : Spell
 			server_Teleport(caster, vars, caster.getAimPos());
 		}
 	}
-	
-	void client_Teleport(CBlob@ caster, WizardVars@ vars, Vec2f aim_pos)
+
+	bool canTeleport(Vec2f aim_pos)
 	{
 		CMap@ map = getMap();
-		if (map.isTileSolid(map.getTile(aim_pos))) return;
+		Vec2f dim = map.getMapDimensions();
+		if (aim_pos.x > dim.x - 8.0f || aim_pos.x < 8.0f || aim_pos.y > dim.y - 8.0f) return false;
+		if (map.isTileSolid(map.getTile(aim_pos))) return false;
+		return true;
+	}
+
+	void client_Teleport(CBlob@ caster, WizardVars@ vars, Vec2f aim_pos)
+	{
+		if (!canTeleport(aim_pos)) return;
 
 		CBitStream stream;
 		stream.write_Vec2f(aim_pos);
@@ -45,8 +53,7 @@ class TeleportSpell : Spell
 
 	void server_Teleport(CBlob@ caster, WizardVars@ vars, Vec2f aim_pos)
 	{
-		CMap@ map = getMap();
-		if (map.isTileSolid(map.getTile(aim_pos))) return;
+		if (!canTeleport(aim_pos)) return;
 
 		Vec2f old_pos = caster.getPosition();
 
