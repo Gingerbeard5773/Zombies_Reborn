@@ -149,9 +149,7 @@ class SummonJerrySpell : Spell
 
 	void setBotAimPos(CBlob@ caster, WizardVars@ vars, Vec2f pos)
 	{
-		// Aim pos is lerped so this spell can be dodged by players easier
-		Vec2f aim_pos = Vec2f_lerp(caster.getAimPos(), pos, 0.15f);
-		caster.setAimPos(aim_pos);
+		caster.setAimPos(vars.spell_position);
 	}
 
 	void setBotStartPos(CBlob@ caster, WizardVars@ vars, Vec2f pos)

@@ -185,6 +185,11 @@ class EnergyBeamStormSpell : Spell
 
 	Vec2f bot_start_pos;
 
+	void setBotAimPos(CBlob@ caster, WizardVars@ vars, Vec2f pos)
+	{
+		caster.setAimPos(vars.spell_position);
+	}
+
 	void setBotStartPos(CBlob@ caster, WizardVars@ vars, Vec2f pos)
 	{
 		Navigator navigator(pos);
