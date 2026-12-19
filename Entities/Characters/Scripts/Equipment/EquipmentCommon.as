@@ -162,7 +162,7 @@ void LoadArmor(CBlob@ this, CBlob@ equipper, const string&in type)
 void UnloadArmor(CBlob@ this, CBlob@ equipper)
 {
 	string spritename = "";
-	const bool female = this.getSexNum() == 1;
+	const bool female = equipper.getSexNum() == 1;
 	if (equipper.getName() == "knight")        spritename = female ? "KnightFemale" : "KnightMale";
 	else if (equipper.getName() == "builder")  spritename = female ? "BuilderFemale" : "BuilderMale";
 	else if (equipper.getName() == "archer")   spritename = female ? "ArcherFemale" : "ArcherMale";
