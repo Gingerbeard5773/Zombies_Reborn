@@ -84,6 +84,7 @@ void onTick(CMovement@ this)
 		blob.setVelocity(vel);
 		
 		moveVars.jumpCount = -1;
+		Cleanup(moveVars);
 		return;
 	}
 	
@@ -91,7 +92,7 @@ void onTick(CMovement@ this)
 	shape.getVars().onladder = false;
 	
 	// jumping
-	if (consts.jumpFactor > 0.01f)
+	if (moveVars.jumpFactor > 0.01f)
 	{
 		if (onground)
 			moveVars.jumpCount = 0;
@@ -106,9 +107,9 @@ void onTick(CMovement@ this)
 			else if (moveVars.jumpCount < 3) force.y -= 0.7f;
 			else if (moveVars.jumpCount < 6) force.y -= 0.2f;
 			else if (moveVars.jumpCount < 8) force.y -= 0.1f;
-			
-			force *= consts.jumpFactor * 60.0f;
-			
+
+			force *= moveVars.jumpFactor * 60.0f;
+
 			blob.AddForce(force);
 		}
 	}
@@ -147,7 +148,7 @@ void onTick(CMovement@ this)
 	if (left || right)
 	{
 		lim = consts.walkSpeed;
-		lim *= consts.walkFactor * Maths::Abs(walkDirection.x);
+		lim *= moveVars.walkFactor * Maths::Abs(walkDirection.x);
 	}
 	
 	Vec2f stop_force;
@@ -174,8 +175,16 @@ void onTick(CMovement@ this)
 	
 	if (absx < lim || left && greater || right && !greater)
 	{
-		force *= consts.walkFactor * 30.0f;
+		force *= moveVars.walkFactor * 30.0f;
 		if (Maths::Abs(force) > 0.01f)
 			blob.AddForce(walkDirection*force);
 	}
+
+	Cleanup(moveVars);
+}
+
+void Cleanup(UndeadMoveVars@ moveVars)
+{
+	moveVars.jumpFactor = 1.0f;
+	moveVars.walkFactor = 1.0f;
 }

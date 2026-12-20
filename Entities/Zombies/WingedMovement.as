@@ -41,7 +41,7 @@ void onTick(CMovement@ this)
 	if (up)
 	{
 		Vec2f force = Vec2f(0, -1);
-		force *= consts.flySpeed * consts.flyFactor * 10.0f;
+		force *= consts.flySpeed * moveVars.flyFactor * 10.0f;
 		
 		blob.AddForce(force);
 	}
@@ -82,7 +82,7 @@ void onTick(CMovement@ this)
 	if (left || right)
 	{
 		lim = consts.flySpeed;
-		lim *= consts.flyFactor * Maths::Abs(flyDirection.x);
+		lim *= moveVars.flyFactor * Maths::Abs(flyDirection.x);
 	}
 
 	Vec2f stop_force;
@@ -109,8 +109,11 @@ void onTick(CMovement@ this)
 
 	if (absx < lim || left && greater || right && !greater)
 	{
-		force *= consts.flyFactor * 30.0f;
+		force *= moveVars.flyFactor * 30.0f;
 		if (Maths::Abs(force) > 0.01f)
 			blob.AddForce(flyDirection*force);
 	}
+
+	// cleanup
+	moveVars.flyFactor = 1.0f;
 }

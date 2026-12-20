@@ -6,18 +6,18 @@ UndeadMoveConsts@ SetupConsts()
 {
 	UndeadMoveConsts consts;
 	consts.flySpeed = 1.7f;
-	consts.flyFactor = 1.0f;
 
 	consts.stoppingForce = 0.80f;
 	consts.stoppingForceAir = 0.60f;
 	consts.stoppingFactor = 1.0f;
-	
+
 	return consts;
 }
 
 void onInit(CMovement@ this)
 {
 	UndeadMoveVars moveVars(consts);
+	moveVars.flyFactor = 1.0f;
 
 	CBlob@ blob = this.getBlob();
 	blob.set("moveVars", moveVars);

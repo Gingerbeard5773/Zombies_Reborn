@@ -6,12 +6,10 @@ UndeadMoveConsts@ SetupConsts()
 {
 	UndeadMoveConsts consts;
 	consts.walkSpeed = 1.45f;
-	consts.walkFactor = 1.0f;
 
 	consts.climbingFactor = 15;
 
 	consts.jumpMaxVel = 3.0f;
-	consts.jumpFactor = 1.05f;
 
 	consts.stoppingForce = 0.80f;
 	consts.stoppingForceAir = 0.60f;
@@ -23,6 +21,8 @@ void onInit(CMovement@ this)
 {
 	UndeadMoveVars moveVars(consts);
 	moveVars.jumpCount = 0;
+	moveVars.jumpFactor = 1.0f;
+	moveVars.walkFactor = 1.0f;
 
 	CBlob@ blob = this.getBlob();
 	blob.set("moveVars", moveVars);

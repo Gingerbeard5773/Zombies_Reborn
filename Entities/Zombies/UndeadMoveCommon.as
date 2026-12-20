@@ -1,7 +1,12 @@
 shared class UndeadMoveVars
 {
 	s32 jumpCount; //internal counter
-	
+
+	//modifiers
+	f32 walkFactor;
+	f32 flyFactor;
+	f32 jumpFactor;
+
 	UndeadMoveConsts@ consts;
 	
 	UndeadMoveVars(UndeadMoveConsts@ consts_)
@@ -14,14 +19,12 @@ shared class UndeadMoveConsts
 {
 	//walking
 	f32 walkSpeed;
-	f32 walkFactor;
 
 	//climbing
 	u8 climbingFactor;
 
 	//jumping
 	f32 jumpMaxVel;
-	f32 jumpFactor;
 
 	//force applied while... stopping
 	f32 stoppingForce;
@@ -30,5 +33,4 @@ shared class UndeadMoveConsts
 
 	//flying
 	f32 flySpeed;
-	f32 flyFactor;
 };
