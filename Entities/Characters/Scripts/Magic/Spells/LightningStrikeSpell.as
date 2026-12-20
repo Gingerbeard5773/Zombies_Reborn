@@ -1,6 +1,5 @@
 // Lightning Strike Spell
 
-#include "MagicCircleCommon.as"
 #include "ParticleMagic.as"
 
 class LightningStrikeSpell : Spell

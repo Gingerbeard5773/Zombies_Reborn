@@ -18,9 +18,9 @@ class EnergyBeamSpell : Spell
 		auto_cast = true;
 		fragile = false;
 
-		@circle = MagicCircle(0.05f, 1.0f, true);
+		@circle = MagicCircle(0.05f, 1.0f);
 
-		MagicCircleLayer@ layer = MagicCircleLayer("MagicCircle1.png", 204, 204, 0.15f, 10.0f);
+		MagicCircleLayer@ layer = MagicCircleLayer("MagicCircle1.png", 0.15f, 10.0f);
 		circle.AddLayer(layer);
 	}
 
@@ -62,7 +62,6 @@ class EnergyBeamSpell : Spell
 			//sprite.SetEmitSoundSpeed(speed);
 
 			circle.position = vars.spell_position;
-			circle.Tick(caster);
 		}
 	}
 

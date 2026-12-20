@@ -23,17 +23,15 @@ void onInit(CBlob@ this)
 
 	CSpriteLayer@ laser = sprite.addSpriteLayer("laser", "EnergyBeam.png", 16, 16);
 
-	MagicCircle@ circle = MagicCircle(0.05f, 1.0f, true);
+	MagicCircle@ circle = MagicCircle(0.05f, 1.0f);
 	circle.current_scale = 0.4f;
 
-	MagicCircleLayer@ layer1 = MagicCircleLayer("MagicCircle0.png", 204, 204, 0.4f, 2.0f, color_white);
-	MagicCircleLayer@ layer3 = MagicCircleLayer("MagicCircle1.png", 204, 204, 0.35f, -2.0f, color_white);
+	MagicCircleLayer@ layer1 = MagicCircleLayer("MagicCircle0.png", 0.4f, 2.0f, color_white);
+	MagicCircleLayer@ layer3 = MagicCircleLayer("MagicCircle1.png", 0.35f, -2.0f, color_white);
 	circle.AddLayer(layer1);
 	circle.AddLayer(layer3);
 
 	circle.Setup(this);
-
-	this.set("magic_circle", @circle);
 }
 
 void onTick(CBlob@ this)
@@ -114,12 +112,6 @@ void onTick(CBlob@ this)
 
 			laser.setRenderStyle(RenderStyle::additive);
 			laser.SetHUD(true);
-		}
-
-		MagicCircle@ circle;
-		if (this.get("magic_circle", @circle))
-		{
-			circle.Tick(this);
 		}
 
 		const bool has_daddy = this.exists("laser_movement_sign");

@@ -1,6 +1,5 @@
 // Disruption Wave Spell
 
-#include "MagicCircleCommon.as"
 #include "ParticleMagic.as"
 
 class DisruptionWaveSpell : Spell

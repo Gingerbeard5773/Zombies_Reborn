@@ -19,13 +19,13 @@ class IncinerateSpell : Spell
 		auto_cast = true;
 		fragile = false;
 
-		@circle = MagicCircle(0.05f, 0.5f, true);
+		@circle = MagicCircle(0.05f, 0.5f);
 
-		MagicCircleLayer@ layer1 = MagicCircleLayer("MagicCircle0.png", 204, 204, 0.4f, 2.0f, color);
-		MagicCircleLayer@ layer2 = MagicCircleLayer("MagicCircle1.png", 204, 204, 0.35f, -2.0f, color);
+		MagicCircleLayer@ layer1 = MagicCircleLayer("MagicCircle0.png", 0.4f, 2.0f, color);
+		MagicCircleLayer@ layer2 = MagicCircleLayer("MagicCircle1.png", 0.35f, -2.0f, color);
 		
 		SColor red(255, 226, 10, 0);
-		MagicCircleLayer@ layer3 = MagicCircleLayer("MagicCircle0.png", 204, 204, 0.5f, 2.0f, red);
+		MagicCircleLayer@ layer3 = MagicCircleLayer("MagicCircle0.png", 0.5f, 2.0f, red);
 
 		circle.AddLayer(layer1);
 		circle.AddLayer(layer2);
@@ -76,8 +76,6 @@ class IncinerateSpell : Spell
 		}
 
 		ParticleEnergyVortex(vars.spell_position);
-
-		circle.Tick(caster);
 	}
 
 	void onComplete(CBlob@ caster, WizardVars@ vars)

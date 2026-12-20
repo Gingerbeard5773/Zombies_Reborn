@@ -19,12 +19,12 @@ class NukeSpell : Spell
 		auto_cast = true;
 		fragile = true;
 
-		@circle = MagicCircle(0.05f, 1.0f, true);
+		@circle = MagicCircle(0.05f, 1.0f);
 
-		MagicCircleLayer@ layer1 = MagicCircleLayer("MagicCircle0.png", 204, 204, 0.4f, 2.0f, color);
-		MagicCircleLayer@ layer2 = MagicCircleLayer("MagicCircle0.png", 204, 204, 0.17f, 2.0f, color);
-		MagicCircleLayer@ layer3 = MagicCircleLayer("MagicCircle1.png", 204, 204, 0.35f, -2.0f, color);
-		MagicCircleLayer@ layer4 = MagicCircleLayer("MagicCircle0.png", 204, 204, 0.5f, -2.0f, color);
+		MagicCircleLayer@ layer1 = MagicCircleLayer("MagicCircle0.png", 0.4f, 2.0f, color);
+		MagicCircleLayer@ layer2 = MagicCircleLayer("MagicCircle0.png", 0.17f, 2.0f, color);
+		MagicCircleLayer@ layer3 = MagicCircleLayer("MagicCircle1.png", 0.35f, -2.0f, color);
+		MagicCircleLayer@ layer4 = MagicCircleLayer("MagicCircle0.png", 0.5f, -2.0f, color);
 
 		circle.AddLayer(layer1);
 		circle.AddLayer(layer2);
@@ -104,8 +104,6 @@ class NukeSpell : Spell
 			const f32 speed = emitsprite.getEmitSoundSpeed();
 			emitsprite.SetEmitSoundSpeed(speed + 0.01f);
 		}
-
-		circle.Tick(caster);
 	}
 
 	void onComplete(CBlob@ caster, WizardVars@ vars)

@@ -1,6 +1,5 @@
 // Orb Spell
 
-#include "MagicCircleCommon.as"
 #include "ParticleMagic.as"
 
 class OrbSpell : Spell

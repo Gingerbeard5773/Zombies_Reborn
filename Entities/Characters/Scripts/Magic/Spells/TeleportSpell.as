@@ -1,6 +1,5 @@
 // Teleportation Spell
 
-#include "MagicCircleCommon.as"
 #include "ParticleMagic.as"
 #include "ParticleTeleport.as"
 

@@ -1,6 +1,5 @@
 // Magic Missile Spell
 
-#include "MagicCircleCommon.as"
 #include "ParticleMagic.as"
 
 class MagicMissileSpell : Spell

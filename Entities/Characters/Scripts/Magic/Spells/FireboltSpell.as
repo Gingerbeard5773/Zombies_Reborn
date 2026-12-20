@@ -1,6 +1,5 @@
 // Firebolt Spell
 
-#include "MagicCircleCommon.as"
 #include "ParticleMagic.as"
 
 class FireboltSpell : Spell
